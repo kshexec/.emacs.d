@@ -1,3 +1,15 @@
+;;; grep-stuff.el --- Searching related config
+;;
+;; Author:  Kiran Shenoy
+;; URL:     https://github.com/kshexec/.emacs.d/
+;;
+;;; Commentary:
+;;
+;; This package contains all of the theme related config.
+;;
+;;;
+
+;;; Code:
 ;; wgrep - Edit and save grep buffers
 (el-get-bundle wgrep)
 (require 'wgrep)
@@ -9,8 +21,12 @@
 (require 'rg)
 
 (defun ripgrep ()
- (interactive
-  (if (projectile-project-p)
-      (call-interactively 'rg-project)
-    (call-interactively 'rg))))
+  "Use rg-project if within a project context."
+  (interactive
+   (if (projectile-project-p)
+       (call-interactively 'rg-project)
+     (call-interactively 'rg))))
 (global-set-key (kbd "M-s") 'ripgrep)
+
+(provide 'grep-stuff)
+;;; grep-stuff.el ends here

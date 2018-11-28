@@ -1,3 +1,15 @@
+;;; go-stuff.el --- Golang related config
+;;
+;; Author:  Kiran Shenoy
+;; URL:     https://github.com/kshexec/.emacs.d/
+;;
+;;; Commentary:
+;;
+;; This package contains all of the golang related config.
+;;
+;;;
+
+;;; Code:
 ;; Flycheck (lint)
 (el-get-bundle flycheck)
 (require 'flycheck)
@@ -10,3 +22,6 @@
   (local-set-key (kbd "C-z") 'godef-jump)
   )
 ;; (add-hook 'go-mode-hook 'my-go-mode-hook)
+
+(provide 'go-stuff)
+;;; go-stuff.el ends here
