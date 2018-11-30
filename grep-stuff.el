@@ -1,4 +1,4 @@
-;;; grep-stuff.el --- Searching related config
+;;; grep-stuff.el --- Searching related config -*- lexical-binding: t; -*-
 ;;
 ;; Author:  Kiran Shenoy
 ;; URL:     https://github.com/kshexec/.emacs.d/

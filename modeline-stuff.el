@@ -1,4 +1,4 @@
-;;; modeline-stuff.el --- Modeline related config
+;;; modeline-stuff.el --- Modeline related config -*- lexical-binding: t; -*-
 ;;
 ;; Author:  Kiran Shenoy
 ;; URL:     https://github.com/kshexec/.emacs.d/

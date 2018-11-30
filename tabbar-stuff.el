@@ -1,4 +1,4 @@
-;;; tabbar-stuff.el --- Tabbar related config
+;;; tabbar-stuff.el --- Tabbar related config -*- lexical-binding: t; -*-
 ;;
 ;; Author:  Kiran Shenoy
 ;; URL:     https://github.com/kshexec/.emacs.d/
