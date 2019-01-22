@@ -17,11 +17,6 @@ under the terms of the GNU General Public License.
 For more information about these matters, see the file named COPYING.
 ```
 
-### Compiled with:
-```
---with-x-toolkit=no --with-xpm=no --with-jpeg=no --with-png=no --with-gif=no --with-tiff=no --with-gnutls
-```
-
 ### Installation:
 ```
 git clone git@github.com:kshexec/.emacs.d.git ~/.emacs.d
