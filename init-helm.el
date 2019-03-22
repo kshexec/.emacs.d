@@ -1,4 +1,4 @@
-;;; helm-stuff.el --- Helm related config -*- lexical-binding: t; -*-
+;;; init-helm.el --- Helm related config -*- lexical-binding: t; -*-
 ;;
 ;; Author:  Kiran Shenoy
 ;; URL:     https://github.com/kshexec/.emacs.d/
@@ -49,6 +49,6 @@
 (if (daemonp)
 	(add-hook 'after-make-frame-functions #'fix-helm-colors-for-frame))
 
-(message "Loaded helm-stuff.el")
-(provide 'helm-stuff)
-;;; helm-stuff.el ends here
+(message "Loaded init-helm.el")
+(provide 'init-helm)
+;;; init-helm.el ends here
