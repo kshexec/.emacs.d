@@ -2,9 +2,6 @@
 
 ### Screenshots
 [![Screenshot](/screenshots/latest_graphical.png)](/screenshots)
-======
-[![Screenshot](/screenshots/latest_emacsclient.png)](/screenshots)
-`emacsclient` run through [kitty](https://github.com/kovidgoyal/kitty) (https://sw.kovidgoyal.net/kitty/)
 
 ### Emacs version:
 ```
@@ -22,4 +19,10 @@ For more information about these matters, see the file named COPYING.
 git clone git@github.com:kshexec/.emacs.d.git ~/.emacs.d
 cd ~/.emacs.d
 make
+```
+
+### Update packages:
+```
+cd ~/.emacs.d
+make update
 ```
