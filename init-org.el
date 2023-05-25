@@ -36,8 +36,12 @@
   (setq org-highest-priority ?A
         org-lowest-priority ?D
         org-default-priority ?C)
+  (defun insert-zero-width-space ()
+    (interactive)
+    (insert-char ?\u200B)) ;; code for ZERO WIDTH SPACE
   :bind
-  ("C-c a" . org-agenda))
+  ("C-c a" . org-agenda)
+  ("C-x 8 s" . insert-zero-width-space))
 
 (use-package org-bullets
   :ensure t
@@ -45,6 +49,15 @@
   (setq org-bullets-bullet-list '("∙"))
   :hook
   (org-mode . org-bullets-mode))
+
+(use-package plantuml-mode
+  :ensure t
+  :defer t
+  :after org
+  :config
+  (setq org-plantuml-jar-path (expand-file-name "~/.emacs.d/bin/plantuml.jar"))
+  (add-to-list 'org-src-lang-modes '("plantuml" . plantuml))
+  (org-babel-do-load-languages 'org-babel-load-languages '((plantuml . t))))
 
 (message "Loaded init-org.el")
 (provide 'init-org)
