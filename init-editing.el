@@ -34,10 +34,17 @@
   :hook (after-init . global-whitespace-cleanup-mode))
 
 ;; Turn on spell check
-(use-package flyspell
+;; (use-package flyspell
+;;   :defer t
+;;   :hook ((text-mode . flyspell-mode)
+;;          (prog-mode . flyspell-prog-mode)))
+(use-package jinx
+  :ensure t
   :defer t
-  :hook ((text-mode . flyspell-mode)
-         (prog-mode . flyspell-prog-mode)))
+  :hook (emacs-startup . global-jinx-mode)
+  :bind (("M-$" . jinx-correct)
+         ("C-M-$" . jinx-languages)))
+
 
 ;;Set backup dir
 (setq auto-save-directory-fallback "~/.saves")
