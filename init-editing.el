@@ -190,6 +190,7 @@
   (setq lsp-prefer-flymake nil)
   (setq lsp-auto-guess-root nil)
   (setq lsp-print-performance nil)
+  (setq lsp-enable-file-watchers nil)
   (setq lsp-log-io nil)
   (setq lsp-eldoc-hook nil)
   (setq lsp-idle-delay 0.500))

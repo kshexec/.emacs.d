@@ -12,24 +12,24 @@
 ;;; Code:
 ;; Tramp for remote editing
 (use-package tramp
-  :defer t
+  :demand t
   :config
-  (setq tramp-default-method "sshx")
-  (setq backup-directory-alist
-        `((".*" . ,temporary-file-directory)))
-  (setq auto-save-file-name-transforms
-        `((".*" ,temporary-file-directory t)))
-  (setq tramp-backup-directory-alist backup-directory-alist)
-  (setq tramp-save-ad-hoc-proxies t)
-  (eval-after-load 'tramp '(setenv "SHELL" "/bin/bash"))
+  (setq tramp-default-method "ssh")
+  ;; (setq backup-directory-alist
+  ;;       `((".*" . ,temporary-file-directory)))
+  ;; (setq auto-save-file-name-transforms
+  ;;       `((".*" ,temporary-file-directory t)))
+  ;; (setq tramp-backup-directory-alist backup-directory-alist)
+  ;; (setq tramp-save-ad-hoc-proxies t)
   ;; (setq tramp-chunksize 500)
   )
 
 
-
 (use-package counsel-tramp
   :ensure t
-  :defer t
+  :demand t
+  :after (tramp counsel)
+  :commands counsel-tramp
   :config
   (add-hook 'counsel-tramp-pre-command-hook '(lambda ()
                                                (projectile-mode 0)))

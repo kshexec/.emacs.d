@@ -29,14 +29,20 @@
   :config
   (setq ivy-ignore-buffers '("\\` " "\\`\\*")
         ivy-initial-inputs-alist nil)
-  :bind (("C-x b" . ivy-switch-buffer)
-         (:map ivy-minibuffer-map ("TAB" . ivy-partial)))
+  (defun ivy-partial-or-done ()
+    (interactive)
+    (or (ivy-partial)
+        (ivy-alt-done)))
+  ;; :bind (("C-x b" . ivy-switch-buffer)
+  ;;        (:map ivy-minibuffer-map ("TAB" . ivy-partial))
+  ;;        (:map ivy-minibuffer-map ("TAB" . ivy-alt-done)))
   :hook (after-init . ivy-mode))
 
 (use-package counsel
   :ensure t
   :defer t
-  :bind (("M-x" . counsel-M-x)
+  :bind (("C-x b" . counsel-switch-buffer)
+         ("M-x" . counsel-M-x)
          ("C-x C-f" . counsel-find-file))
   :hook (after-init . counsel-mode))
 
