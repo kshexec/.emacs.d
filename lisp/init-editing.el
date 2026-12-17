@@ -136,5 +136,47 @@
 (global-set-key (kbd "s--") #'global-text-scale-adjust)
 (global-set-key (kbd "s-0") #'global-text-scale-adjust)
 
+;; Flymake
+(add-to-list 'display-buffer-alist
+             '("\\`\\*Flymake diagnostics"
+               (display-buffer-in-side-window)
+               (side . bottom)
+               (window-height . 0.2)))
+
+(defun my/flymake-list-errors-only-when-errors ()
+  "Show the Flymake list if there are diagnostics, otherwise close it."
+  (when (bound-and-true-p flymake-mode)
+    (if (flymake-diagnostics)
+        (save-selected-window (flymake-show-buffer-diagnostics))
+      (dolist (win (window-list))
+        (when (string-prefix-p "*Flymake diagnostics"
+                               (buffer-name (window-buffer win)))
+          (quit-window nil win))))))
+
+(defun my/flymake-check-on-save ()
+  "Update the error list now, and again after a second."
+  (my/flymake-list-errors-only-when-errors)
+  (let ((buf (current-buffer)))
+    (run-with-timer
+     1 nil
+     (lambda ()
+       (when (eq buf (window-buffer (selected-window)))
+         (with-current-buffer buf
+           (my/flymake-list-errors-only-when-errors)))))))
+
+(defun my/flymake-setup ()
+  "Turn on Flymake and check on save, in this buffer only."
+  (flymake-mode 1)
+  (add-hook 'before-save-hook #'my/flymake-check-on-save nil t))
+
+(use-package flymake
+  :hook (prog-mode . my/flymake-setup)
+  :bind (:map flymake-mode-map
+              ("C-c ! l" . flymake-show-buffer-diagnostics)
+              ("C-c ! n" . flymake-goto-next-error)
+              ("C-c ! p" . flymake-goto-prev-error)))
+
+(add-hook 'after-save-hook #'my/show-errors-after-save)
+
 (provide 'init-editing)
 ;;; init-editing.el ends here
