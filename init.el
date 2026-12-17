@@ -36,6 +36,12 @@
     (add-to-list 'exec-path-from-shell-variables var))
   (exec-path-from-shell-initialize))
 
+;; Bring new emacsclient frames to the front
+(add-hook 'server-after-make-frame-hook
+          (lambda ()
+            (when (display-graphic-p)
+              (select-frame-set-input-focus (selected-frame)))))
+
 ;; Built-in conveniences
 (which-key-mode 1)   ; shows what can follow a prefix
 (repeat-mode 1)      ; e.g. C-x o o o
