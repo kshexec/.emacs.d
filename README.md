@@ -1,33 +1,17 @@
 # .emacs.d
 
-### Screenshots
-[![Screenshot](/screenshots/latest_graphical.png)](/screenshots)
+Emacs 31, mainly for Go and Python.
 
-### Emacs version:
-```
-› emacs --version
-GNU Emacs 28.0.60
-Copyright (C) 2021 Free Software Foundation, Inc.
-GNU Emacs comes with ABSOLUTELY NO WARRANTY.
-You may redistribute copies of GNU Emacs
-under the terms of the GNU General Public License.
-For more information about these matters, see the file named COPYING.
+## Prerequisites
+
+```sh
+brew install enchant pkgconf cmake libvterm ripgrep direnv basedpyright ruff go node
+go install golang.org/x/tools/gopls@latest
+go install golang.org/x/tools/cmd/goimports@latest
+npm install -g typescript-language-server typescript prettier
 ```
 
-### Installation:
-emacs-plus:
-```
-brew install emacs-plus@28 --with-native-comp
-```
-Clone & install:
-```
-git clone git@github.com:kshexec/.emacs.d.git ~/.emacs.d
-cd ~/.emacs.d
-make
-```
+Also install Emacs and the Fira Code font. Put `$(go env GOPATH)/bin` on your `PATH`.
 
-### Update packages:
-```
-cd ~/.emacs.d
-make update
-```
+On first launch, run `M-x package-refresh-contents`, restart, then run
+`M-x nerd-icons-install-fonts`.
