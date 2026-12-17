@@ -4,12 +4,23 @@
 ;; Language server client and diagnostics (both built in)
 (use-package eglot
   :ensure nil
+  :defer 1        ; load after 1s idle, not on the first file
   :bind (:map eglot-mode-map
               ("C-c ." . xref-find-definitions)
               ("C-c ," . xref-go-back)
               ("C-c r" . eglot-rename)
               ("C-c a" . eglot-code-actions)
               ("C-c e" . consult-flymake)))
+
+(setq-default eglot-workspace-configuration
+              '(:gopls
+                (:staticcheck t)
+                :basedpyright
+                (:analysis
+                 (:typeCheckingMode
+                  "standard"
+                  :diagnosticSeverityOverrides
+                  (:reportOptionalMemberAccess "none")))))
 
 (use-package envrc
   :ensure t
@@ -36,8 +47,6 @@
 ;;;;Go
 (add-hook 'go-ts-mode-hook #'eglot-ensure)
 (setq go-ts-mode-indent-offset 4)
-(setq-default eglot-workspace-configuration
-              '(:gopls (:staticcheck t)))
 
 ;; goimports formats and fixes imports
 (with-eval-after-load 'apheleia
